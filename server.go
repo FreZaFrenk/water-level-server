@@ -68,6 +68,9 @@ func (s *Server) handleGet(w http.ResponseWriter, r *http.Request) {
 func main() {
 	s := &Server{}
 
+	fs := http.FileServer(http.Dir("public"))
+	http.Handle("/", fs)
+
 	http.HandleFunc("/api/data", func(w http.ResponseWriter, r *http.Request) {
 		switch r.Method {
 		case "POST":
